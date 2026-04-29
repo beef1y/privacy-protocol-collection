@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>隐私协议收集平台</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="intro">
+        <div>
+          <p class="eyebrow">Protocol Collect</p>
+          <h1>隐私协议收集平台</h1>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <form id="uploadForm" class="panel">
+          <div class="section-title">
+            <h2>基础信息</h2>
+            <p>请填写软件官方信息，服务地区支持中文名和 code 模糊搜索。</p>
+          </div>
+
+          <div class="grid">
+            <label>
+              <span>协议软件名称</span>
+              <input name="softwareName" required placeholder="例如：微信" autocomplete="organization" />
+            </label>
+            <label>
+              <span>软件所在行业</span>
+              <input name="industry" required placeholder="例如：通讯、购物、出行" />
+            </label>
+            <label class="wide">
+              <span>服务地区</span>
+              <input id="regionSearch" list="regionOptions" required placeholder="输入中文名或 code，例如：中国 / CN" />
+              <input type="hidden" name="regionName" id="regionName" />
+              <input type="hidden" name="regionCode" id="regionCode" />
+              <datalist id="regionOptions"></datalist>
+            </label>
+          </div>
+
+          <div class="section-title protocol-heading">
+            <div>
+              <h2>协议文件</h2>
+              <p>可上传多个协议；请上传原始语言文件，不要上传翻译或处理过的协议。</p>
+            </div>
+            <button class="ghost-button" type="button" id="addProtocol">＋ 添加协议</button>
+          </div>
+
+          <div id="protocolList" class="protocol-list"></div>
+
+          <div class="captcha-block">
+            <label>
+              <span>验证码</span>
+              <div class="captcha-row">
+                <input type="hidden" name="captchaToken" id="captchaToken" />
+                <input name="captchaAnswer" id="captchaAnswer" required inputmode="numeric" placeholder="请输入计算结果" />
+                <button class="ghost-button captcha-question" type="button" id="refreshCaptcha">刷新验证码</button>
+              </div>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button class="primary-button" type="submit">提交上传</button>
+            <p id="status" role="status"></p>
+          </div>
+        </form>
+
+        <aside class="panel mascot-panel" aria-hidden="true">
+          <div class="mascot">
+            <div class="mascot-face">
+              <span class="eye left"></span>
+              <span class="eye right"></span>
+              <span class="smile"></span>
+            </div>
+            <div class="mascot-paper paper-one"></div>
+            <div class="mascot-paper paper-two"></div>
+            <div class="mascot-paper paper-three"></div>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <template id="protocolTemplate">
+      <article class="protocol-card">
+        <div class="card-head">
+          <strong>协议</strong>
+          <button class="icon-button remove-protocol" type="button" aria-label="删除协议">×</button>
+        </div>
+        <div class="grid">
+          <label>
+            <span>协议名称</span>
+            <input name="protocolName" required placeholder="例如：用户数据协议" />
+          </label>
+          <label>
+            <span>语言</span>
+            <input class="language-search" list="languageOptions" required placeholder="输入中文名或 code，例如：中文 / zh-CN" />
+            <input type="hidden" name="languageName" class="language-name" />
+            <input type="hidden" name="languageCode" class="language-code" />
+          </label>
+          <label class="wide file-field">
+            <span>协议</span>
+            <input
+              name="protocolFile"
+              type="file"
+              required
+              accept=".pdf,.md,.markdown,.html,.htm,.doc,.docx,.txt,.rtf,.odt,.wps,.xml"
+            />
+          </label>
+        </div>
+      </article>
+    </template>
+
+    <datalist id="languageOptions"></datalist>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
