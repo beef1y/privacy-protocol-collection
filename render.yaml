@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: protocol-collect
+    runtime: python
+    plan: starter
+    region: singapore
+    buildCommand: python --version
+    startCommand: python app.py
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.4
+      - key: UPLOAD_DIR
+        value: /opt/render/project/src/uploads
+      - key: MAX_FILE_MB
+        value: 20
+      - key: MAX_REQUEST_MB
+        value: 80
+      - key: RATE_LIMIT_WINDOW_SECONDS
+        value: 600
+      - key: RATE_LIMIT_MAX_UPLOADS
+        value: 5
+      - key: CAPTCHA_TTL_SECONDS
+        value: 300
+    disk:
+      name: protocol-uploads
+      mountPath: /opt/render/project/src/uploads
+      sizeGB: 1
